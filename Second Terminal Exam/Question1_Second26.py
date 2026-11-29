@@ -14,8 +14,26 @@ def BubbleSort():
                 DataStored[j], DataStored[j + 1] = DataStored[j + 1], DataStored[j]
 
 
+def BinarySearch(DataToFind):
+    first, last = 0, len(DataStored) - 1
+    while first <= last:
+        mid = (first + last) // 2
+        if DataStored[mid] == DataToFind:
+            return mid
+        elif DataStored[mid] > DataToFind:
+            last = mid - 1
+        else:
+            first = mid + 1
+    return -1
+
+
 DataStored = []
 NumberItems = 0
+
 Initialise()
 BubbleSort()
+
 print(DataStored)
+
+binary_value = int(input("Enter a value to search for: "))
+print(BinarySearch(binary_value))
