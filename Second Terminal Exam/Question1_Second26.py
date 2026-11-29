@@ -1,0 +1,2 @@
+DataStored = []
+NumberItems = 0
